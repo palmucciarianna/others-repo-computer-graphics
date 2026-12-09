@@ -1,0 +1,43 @@
+// Fragment shader: Blinn shading
+// ================
+#version 120
+
+// set floating point precision
+
+
+// Input data
+varying vec3 N;
+varying vec3 L;
+
+// Ouput data
+
+
+struct Material {
+    vec3 ambient;
+    vec3 diffuse;
+    vec3 specular;
+    float shininess;
+};
+
+uniform Material material;
+
+void main() {
+    vec3 normal = normalize(N);
+    vec3 lightSourceDirection = normalize(L);
+    float intensity = dot(lightSourceDirection, normal);
+
+    vec4 color;
+    //final color is based on thresolds of light intensities
+    if (intensity > 0.9)
+        color = vec4(material.diffuse, 1.0) * 1.5;
+    else if (intensity > 0.5)
+        color = vec4(material.diffuse, 1.0) * 1.0;
+    else if (intensity > 0.25)
+        color = vec4(material.diffuse, 1.0) * 0.75;
+    else if (intensity > 0.05)
+        color = vec4(material.diffuse, 1.0) * 0.5;
+    else
+        color = vec4(material.diffuse, 1.0) * 0.25;
+
+    gl_FragColor = color;
+}
