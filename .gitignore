@@ -1,22 +1,7 @@
 .DS_Store
+.vscode/
 **/build/
 *.o
 *.a
 *.dylib
 imgui.ini
-
-# Heavy extracted vendor/binary assets (already in Git LFS .zip archives)
-LT/CG25-app3D-master/dependencies/lib/
-LT/CG25-app3D-master/docs/Presentazione.pptx
-LT/CG25-app3D-master/resources/textures/grey_cement.jpg
-LT/ProjectII_CG-main/ProgettoII_CG/copper.jpg
-LT/ProjectII_CG-main/ProgettoII_CG/dreamy_gradient.jpg
-LT/ProjectII_CG-main/ProgettoII_CG/stone.jpg
-LT/ProjectII_CG-main/ProgettoII_CG/white_red_grunge.jpg
-LT/ProjectII_CG-main/ProgettoII_CG/wood.jpg
-LT/UniBoCG23-Elaborato-2-v2-main/lib/
-LT/UniBoCG23-Elaborato-2-v2-main/src/Meshes/11803_Airplane_v1_l1.obj
-LT/UniBoCG23-Elaborato-2-v2-main/src/Meshes/Man.obj
-LT/UniBoCG23-Elaborato-2-v2-main/src/Meshes/car_model_cartoon.obj
-LT/UniBoCG23-Elaborato-2-v2-main/src/Meshes/ombrellone.obj
-LT/UniBoCG23-Elaborato-2-v2-main/src/Meshes/piper_pa18.obj
