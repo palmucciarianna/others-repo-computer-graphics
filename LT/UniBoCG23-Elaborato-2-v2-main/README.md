@@ -1,3 +1,34 @@
+# UniBoCG23-Elaborato-2-v2-main (macOS CMake Build)
+
+## Cosa raffigura
+Scena 3D navigabile (Elaborato 2, 2023) con primitive procedurali, numerose mesh `.obj` importate con Assimp, skybox cubemap, testo 2D con FreeType, ray-picking con `Ctrl` + click destro, bounding sphere per le collisioni e menu contestuale GLUT (tasto destro) per cambiare materiali e shader.
+
+### Comandi principali
+- `w` / `s` / `a` / `d`: movimento telecamera
+- Mouse passivo: orientamento visuale; Click sinistro + trascina: trackball
+- `Ctrl` + Click destro: seleziona oggetto; Click destro: menu contestuale GLUT
+- `g` / `r` / `S`: trasla / ruota / scala (`x`/`y`/`z` asse, `+`/`-` quantità)
+- `u` / `j` / `m`: toggle e dimensione bounding sphere; `v`: mostra ancora; `Esc`: esci
+
+## Come compilare e lanciare (macOS)
+```zsh
+# Dalla root di questo progetto (LT/UniBoCG23-Elaborato-2-v2-main)
+cmake -S . -B build -DCMAKE_POLICY_VERSION_MINIMUM=3.5
+cmake --build build -j4
+codesign --force --sign - build/UniboCG23-Elaborato-2-v2
+
+# Avvio (necessario eseguirlo da src/ per i percorsi relativi Meshes/ e *.glsl)
+cd src && ../build/UniboCG23-Elaborato-2-v2
+```
+
+## Modifiche effettuate per macOS
+- Aggiornato [`CMakeLists.txt`](CMakeLists.txt) rimuovendo i flag statici MinGW/Windows (`-static`), compilando `lib/glew/src/glew.c` come libreria statica, `lib/freetype` da sorgente e collegando `GLUT.framework`, `glm` e `assimp` (Homebrew).
+- Aggiunto lo shim [`third_party/shim/GL/freeglut.h`](third_party/shim/GL/freeglut.h) che reindirizza `<GL/freeglut.h>` a `<GLUT/glut.h>` su macOS e definisce `TRUE`/`FALSE` e gli stub per le estensioni FreeGLUT (`glutInitContextVersion`, `glutInitContextProfile`, `glutLeaveMainLoop`).
+- Aggiornato [`src/main.cpp`](src/main.cpp) con `GLUT_3_2_CORE_PROFILE` sotto `#ifdef __APPLE__`.
+- Aggiunto il placeholder [`src/Meshes/NanoV4.stl`](src/Meshes/NanoV4.stl) (assente dal repository originale) per evitare l'errore di caricamento Assimp all'avvio.
+
+---
+
 # UniBoCG23-Elaborato-2-v2
 ## Obiettivi del progetto
 Creazione di un’applicazione grafica in C (C++) che utilizzi le librerie Opengl e pipeline
@@ -13,19 +44,3 @@ previste interazioni con l’utente e la gestione delle collisioni con la teleca
   * La texturizzazione delle primitive.
 * Aggiungere una cubemap alla scena
 * Muoversi nella scena mediante il trackball, con l’evento passive del mouse e con i tasti wasd per muoversi in avanti, indietro, a destra e a sinistra nella scena.
-
-## How to build the project
-### Windows - using Visual Studio Code
-#### If MinGW is not installed with required modules
-1. Install from here [Mingw (32/64)](https://sourceforge.net/projects/mingw/)
-2. Once installed launch MSYS2 Mingw64
-3. Run this command `pacman -S mingw-w64-x86_64-toolchain base-devel gcc make mingw-w64-i686-gcc mingw-w64-x86_64-gcc cmake`
-4. Install CMake Extension in Visual Studio Code
-#### Once MinGW and Visual Studio Code are ready
-1. Open project folder
-2. Perform a scan of the available kits in the system
-3. Select `GCC ... x86_64-w64-mingw32 (mingw64)` as a compiler
-4. CTRL + SHIFT + P, configure project TWO times
-5. Finally run the project selecting `UniboCG23-Elaborato-1` as target if Visual Studio Code asks
-### Windows - using Visual Studio
-Simply import the header and implementation files one by one and compile the program using the builtin compiler.

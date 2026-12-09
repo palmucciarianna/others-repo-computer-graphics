@@ -1,3 +1,29 @@
+# CG25-app3D-master (macOS CMake Build)
+
+## Cosa raffigura
+Scena 3D interattiva e navigabile (A.A. 2025/26) ispirata al mondo di **Zelda**:
+- **Primitive procedurali costruite a mano:** terreno erboso (`Plane`), lago animato con shader wave (`Lake`), salvagente a toro (`Swim Ring`) e `Triforce` composta da più parti.
+- **Modelli `.obj` + `.mtl` importati con Assimp:** `Hyrule_Castle.obj`, `Island.obj`, `House.obj`, `Urbosa.obj`, `Paya.obj`, `Zelda.obj`, `Link.obj`, `Ganon.obj`, `Horse.obj`, `Bass.obj`, `Diamond.obj` (riflettente).
+- **Funzionalità grafiche:** telecamera FPS + trackball, collisioni con `BoundingBox` e raggio camera, 2+ luci puntiformi regolabili da **ImGui**, shading **Flat / Gouraud / Phong** e switch separato **Phong / Blinn–Phong**, texture 2D e skybox cubemap.
+
+## Come compilare e lanciare (macOS)
+```zsh
+# Dalla root di questo progetto (LT/CG25-app3D-master)
+cmake -S . -B build
+cmake --build build -j4
+codesign --force --sign - build/CG25-app3D
+
+# Avvio (necessario eseguirlo da LT/CG25-app3D-master per i percorsi relativi resources/)
+./build/CG25-app3D
+```
+
+## Modifiche effettuate per macOS
+- Aggiunto [`CMakeLists.txt`](CMakeLists.txt) per compilare su macOS con `OpenGL`, `glfw`, `glm`, `assimp` (Homebrew) e `ImGui`/`GLAD` locali.
+- Aggiunto `glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE)` sotto `#ifdef __APPLE__` in [`src/utils/initializations.cpp`](src/utils/initializations.cpp).
+- Aggiunto [`compat_macos.h`](compat_macos.h) (incluso via `-include` in CMake) per mappare le macro MSVC `strcpy_s`, `strcat_s` e `sprintf_s` alle equivalenti funzioni standard C.
+
+---
+
 # Progetto 2 - Computer Graphics - A.A. 2025/26
 
 ## Sviluppo di un'app interattiva 3D
